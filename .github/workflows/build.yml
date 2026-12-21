@@ -97,11 +97,9 @@ jobs:
 
       - name: Rename EXE
         id: exe
-        env:
-          VERSION: ${{ steps.version.outputs.version }}
         run: |
-          mv "dist/Activity Log.exe" "dist/Activity-Log-v${VERSION}.exe"
-          echo "path=dist/Activity-Log-v${VERSION}.exe" >> "$GITHUB_OUTPUT"
+          mv "dist/Activity Log.exe" "dist/Activity-Log.exe"
+          echo "path=dist/Activity-Log.exe" >> "$GITHUB_OUTPUT"
 
       - name: Upload EXE (artifact)
         uses: actions/upload-artifact@v4
